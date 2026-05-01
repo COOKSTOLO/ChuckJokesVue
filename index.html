@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChuckJokesVue</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <div class="header-icon">🥊</div>
+        <h1>Chuck Norris Jokes</h1>
+        <p class="subtitle">Una colección de los mejores chistes de Chuck Norris</p>
+      </header>
+
+      <main>
+        <div class="stats-bar">
+          <span>📋 Total de chistes: <strong>{{ jokes.length }}</strong></span>
+          <span>🏷️ Categorías: <strong>{{ categorias.length }}</strong></span>
+        </div>
+
+        <div class="filter-bar">
+          <label for="filtro">Filtrar por categoría:</label>
+          <select id="filtro" v-model="categoriaSeleccionada">
+            <option value="">Todas</option>
+            <option v-for="cat in categorias" :key="cat" :value="cat">{{ cat }}</option>
+          </select>
+        </div>
+
+        <ul class="jokes-list">
+          <li
+            v-for="joke in jokesFiltrados"
+            :key="joke.id"
+            class="joke-card"
+          >
+            <div class="joke-header">
+              <span class="joke-id">#{{ joke.id }}</span>
+              <span class="joke-category" :class="'cat-' + joke.categoria.toLowerCase()">
+                {{ joke.categoria }}
+              </span>
+              <span class="joke-rating">
+                <span v-for="n in joke.rating" :key="n">⭐</span>
+              </span>
+            </div>
+            <p class="joke-text">"{{ joke.chiste }}"</p>
+            <div class="joke-footer">
+              <span class="joke-date">📅 {{ joke.fecha }}</span>
+              <button class="btn-like" @click="toggleLike(joke)">
+                {{ joke.liked ? '❤️' : '🤍' }} {{ joke.likes }}
+              </button>
+            </div>
+          </li>
+        </ul>
+
+        <div v-if="jokesFiltrados.length === 0" class="no-results">
+          No hay chistes en esta categoría.
+        </div>
+      </main>
+
+      <footer>
+        <p>Desarrollado con <span class="vue-logo">Vue.js</span> 💚 | ChuckJokesVue</p>
+      </footer>
+    </div>
+
+    <!-- Vue 3 CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
